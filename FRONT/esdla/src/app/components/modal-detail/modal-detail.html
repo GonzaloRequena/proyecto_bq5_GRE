@@ -1,0 +1,29 @@
+<div class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <button class="close-modal" (click)="closeModal()">&times;</button>
+
+        <div class="modal-body-wrapper">
+            <div class="modal-img-side">
+                <img [src]="'http://localhost:3000/' + data.imagen" [alt]="data.nombre">
+            </div>
+
+            <div class="modal-info-side">
+                <h2>{{ data.nombre }}</h2>
+                <p class="tag-label"><strong>{{ data.raza || data.tipo }}</strong></p>
+                <hr class="modal-divider">
+                
+                <div class="scroll-description">
+                    <p>{{ data.descripcion }}</p>
+                    
+                    <div class="extra-info">
+                        @if (data.afiliacion) {
+                            <p><span>Afiliación:</span> {{ data.afiliacion }}</p>
+                        } @else if (data.region) {
+                            <p><span>Región:</span> {{ data.region }}</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

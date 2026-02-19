@@ -1,0 +1,64 @@
+<div class="lugares-container">
+  <h2>Lugares de la Tierra Media</h2>
+
+  <div class="filter-box">
+    <label for="tipoFiltro">Explorar por tipo: </label>
+    <div class="select-wrapper">
+      <select id="tipoFiltro" (change)="filtrarPorTipo($event)">
+        <option value="todos">Todos los reinos</option>
+        <option value="Ciudad">Ciudades</option>
+        <option value="Fortaleza">Fortalezas</option>
+        <option value="Bosque">Bosques</option>
+        <option value="Región">Regiones</option>
+      </select>
+    </div>
+  </div>
+
+  @if (apiService.cargando()) {
+  <div class="grid">
+    @for (i of [1,2,3,4,5,6,7,8]; track i) {
+    <div class="skeleton-card">
+      <div class="skeleton-img"></div>
+      <div class="skeleton-text"></div>
+      <div class="skeleton-text" style="width: 40%"></div>
+    </div>
+    }
+  </div>
+  }
+
+  @else {
+  @if (errorConexion()) {
+  <div class="no-results">
+    <p>Error al conectar con la biblioteca de Rivendel...</p>
+  </div>
+  }
+
+  <div class="grid">
+    @for (lugar of lugares(); track lugar.id; let i = $index) {
+    <div class="card" [style.animation-delay]="(i * 0.1) + 's'">
+
+      <button class="btn-fav" [class.active]="apiService.esFavorito(lugar.id)" (click)="toggleFav(lugar.id, $event)">
+        {{ apiService.esFavorito(lugar.id) ? '❤️' : '🤍' }}
+      </button>
+
+      <img [src]="'http://localhost:3000/' + lugar.imagen" [alt]="lugar.nombre">
+
+      <div class="card-content">
+        <h3>{{ lugar.nombre }}</h3>
+        <p class="tipo-tag">{{ lugar.tipo }}</p>
+        <button class="btn-details" (click)="verDetalle(lugar)">Explorar</button>
+      </div>
+    </div>
+    } @empty {
+    <div class="no-results">
+      <p>"Incluso la oscuridad debe pasar. Un nuevo día vendrá..."</p>
+      <p>No se han encontrado registros en los mapas para esta categoría.</p>
+    </div>
+    }
+  </div>
+  }
+</div>
+
+@if (seleccionado()) {
+<app-modal-detail [data]="seleccionado()" (close)="seleccionado.set(null)"></app-modal-detail>
+}

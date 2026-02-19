@@ -1,0 +1,304 @@
+/* ==========================================================================
+   1. VARIABLES Y TEMAS (ELFO / MORDOR)
+   ========================================================================== */
+:root {
+  --bg-color: #121212;
+  --card-color: #1e1e1e;
+  --text-color: #f4f1ea;
+  --gold: #d4af37;
+  --accent: #4a3b22;
+  --transition: 0.5s ease;
+}
+
+body.light-theme {
+  --bg-color: #e0e0e0;
+  --card-color: #ffffff;
+  --text-color: #2c3e50;
+  --gold: #b8860b;
+  --accent: #d2b48c;
+}
+
+/* FUENTES */
+@font-face {
+  font-family: 'Ringbearer';
+  src: url('/fonts/ringbearer/RINGM___.TTF') format('truetype');
+}
+
+@font-face {
+  font-family: 'Aniron';
+  src: url('/fonts/aniron/anirm___.ttf') format('truetype');
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', serif;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* ==========================================================================
+   2. CUADRÍCULA RESPONSIVA (GRID)
+   ========================================================================== */
+.grid {
+  display: grid;
+  /* Mantenemos tu configuración: min 320px para tarjetas potentes */
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+  padding: 20px;
+}
+
+/* Responsividad para móviles: forzamos 1 columna en pantallas pequeñas */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+}
+
+/* ==========================================================================
+   3. LA TARJETA (CARD) - DISEÑO UNIFICADO
+   ========================================================================== */
+.card {
+  background-color: var(--card-color);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.4s ease;
+  animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 280px;
+  /* Altura fija para evitar el efecto "escalonado" */
+  object-fit: cover;
+  border-bottom: 1px solid var(--accent);
+}
+
+.card-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.card-content h3 {
+  font-family: 'Aniron', cursive;
+  color: var(--gold);
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+}
+
+/* ETIQUETA DE TIPO EN CARD */
+.tipo-tag {
+  font-family: 'Aniron', cursive;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+  opacity: 0.8;
+  display: block;
+}
+
+.btn-details {
+  background: linear-gradient(135deg, var(--accent) 0%, #2a1f0d 100%);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 10px 25px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Aniron', cursive;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+body.light-theme .btn-details {
+  /* Fondo un poco más claro y texto con más contraste */
+  background: linear-gradient(135deg, var(--gold) 0%, #b8860b 100%);
+  color: #ffffff; 
+  border-color: #946b08;
+  box-shadow: 0 4px 10px rgba(184, 134, 11, 0.3);
+}
+
+/* Efecto de brillo al pasar el ratón */
+.btn-details::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: rotate(30deg);
+  transition: all 0.5s ease;
+}
+
+.btn-details:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+body.light-theme .btn-details:hover {
+  background: #946b08;
+  box-shadow: 0 6px 15px rgba(184, 134, 11, 0.5);
+}
+
+.btn-details:hover::after {
+  left: 120%;
+}
+
+/* BOTÓN DE FAVORITO (ENCIMA DE LA IMAGEN) */
+.btn-fav {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--gold);
+  color: white;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+  z-index: 5;
+  font-size: 1.2rem;
+}
+
+.btn-fav.active {
+  color: #e74c3c;
+  border-color: #e74c3c;
+}
+
+/* ==========================================================================
+   4. EL MODAL (DISEÑO 2 COLUMNAS Y RESPONSIVO)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: var(--card-color);
+  border: 2px solid var(--gold);
+  width: 90%;
+  max-width: 850px;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  /* Permite que colapsen en móvil */
+}
+
+.modal-img-side {
+  flex: 1;
+  min-width: 300px;
+  /* Se apilará debajo si no hay espacio */
+  height: 450px;
+}
+
+.modal-img-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-info-side {
+  flex: 1.2;
+  padding: 40px;
+  min-width: 300px;
+}
+
+.modal-info-side h2 {
+  font-family: 'Ringbearer', cursive;
+  color: var(--gold);
+  margin-top: 0;
+  font-size: 2rem;
+}
+
+/* Responsividad Modal */
+@media (max-width: 600px) {
+  .modal-img-side {
+    height: 250px;
+  }
+
+  .modal-info-side {
+    padding: 20px;
+  }
+}
+
+/* ==========================================================================
+   5. CARGA Y ANIMACIONES (SKELETON & FADE)
+   ========================================================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skeleton-card {
+  background: var(--card-color);
+  border-radius: 12px;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--accent);
+}
+
+.skeleton-img,
+.skeleton-text {
+  background: linear-gradient(90deg, #222 25%, #333 50%, #222 75%);
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s infinite linear;
+}
+
+.skeleton-img {
+  width: 100%;
+  height: 280px;
+}
+
+.skeleton-text {
+  margin: 15px auto;
+  height: 20px;
+  width: 80%;
+  border-radius: 4px;
+}
+
+@keyframes skeleton-pulse {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}

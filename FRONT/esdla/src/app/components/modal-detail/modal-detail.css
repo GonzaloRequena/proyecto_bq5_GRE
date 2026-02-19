@@ -1,0 +1,122 @@
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.85); /* Oscurecemos el fondo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px); /* Efecto de desenfoque premium */
+}
+
+.modal-content {
+  background: var(--card-color); /* Se adapta al tema actual */
+  border: 2px solid var(--gold);
+  width: 90%;
+  max-width: 850px;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+  animation: modalPop 0.3s ease-out;
+}
+
+.modal-body-wrapper {
+  display: flex;
+  flex-wrap: wrap; /* Para que en móvil se apilen */
+}
+
+/* LADO DE LA IMAGEN */
+.modal-img-side {
+  flex: 1;
+  min-width: 300px;
+  height: 370px;
+  background-color: #000;
+}
+
+.modal-img-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Mantiene la proporción sin estirar */
+}
+
+/* LADO DE LA INFO */
+.modal-info-side {
+  flex: 1.2;
+  padding: 35px;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-info-side h2 {
+  font-family: 'Ringbearer', cursive;
+  color: var(--gold);
+  margin-top: 0;
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+}
+
+.tag-label {
+  font-family: 'Aniron', cursive;
+  color: var(--gold);
+  opacity: 0.8;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+.modal-divider {
+  border: 0;
+  border-top: 1px solid var(--accent);
+  margin: 15px 0;
+}
+
+.scroll-description {
+  max-height: 250px;
+  overflow-y: auto; /* Permite scroll si el texto es muy largo */
+  padding-right: 10px;
+}
+
+.extra-info p {
+  margin-top: 20px;
+  font-size: 0.95rem;
+}
+
+.extra-info span {
+  color: var(--gold);
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+/* BOTÓN CERRAR */
+.close-modal {
+  position: absolute;
+  top: 15px; right: 15px;
+  background: rgba(0,0,0,0.5); 
+  border: 1px solid var(--gold);
+  color: var(--gold); 
+  width: 35px; height: 35px;
+  border-radius: 50%; cursor: pointer;
+  z-index: 10;
+  transition: 0.3s;
+}
+
+.close-modal:hover {
+  background: var(--gold);
+  color: black;
+}
+
+/* RESPONSIVIDAD */
+@media (max-width: 768px) {
+  .modal-img-side {
+    height: 250px; /* Reducimos imagen en móvil */
+  }
+  .modal-info-side {
+    padding: 20px;
+  }
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}

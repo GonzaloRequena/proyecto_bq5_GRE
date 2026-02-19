@@ -1,0 +1,24 @@
+<nav class="navbar">
+    <div class="title">
+        <a routerLink="/" class="logo"><img src="img/logo1.png" alt="Personajes"></a>
+        <a routerLink="/" class="title-text">Enciclopedia de la Tierra Media</a>
+    </div>
+
+    
+
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
+
+    <ul class="nav-links">
+        <button class="theme-toggle" (click)="toggleTheme()">
+            {{ isDarkMode() ? '🧙🏼‍♂️ Modo Luz' : '🌋 Modo Oscuridad' }}
+        </button>
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a></li>
+        <li><a routerLink="/personajes" routerLinkActive="active">Personajes</a></li>
+        <li><a routerLink="/lugares" routerLinkActive="active">Lugares</a></li>
+    </ul>
+</nav>

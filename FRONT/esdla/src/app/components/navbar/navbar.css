@@ -1,0 +1,110 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  background-color: #000;
+  height: 120px;
+  position: relative; /* Importante para el menú móvil */
+  border-bottom: 2px solid var(--gold);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  font-family: 'Aniron', cursive;
+}
+
+.title a {
+  color: var(--gold);
+  font-weight: bold;
+  text-decoration: none;
+  font-size: clamp(1rem, 5vw, 1.5rem); /* Tamaño fluido: se adapta entre 1rem y 1.5rem */
+}
+
+.logo img{
+  width: 110px;
+  height: 85px;
+  margin-right: 10px;
+  margin-top: 10px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 8px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+.nav-links li {
+  margin-top: 5px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover, .active {
+  color: var(--gold);
+}
+
+/* --- LÓGICA HAMBURGUESA --- */
+.menu-toggle {
+  display: none; /* Escondemos el checkbox siempre */
+}
+
+.hamburger {
+  display: none; /* Escondido en escritorio */
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 30px;
+  height: 3px;
+  background-color: var(--gold);
+  transition: all 0.3s;
+}
+
+/* RESPONSIVIDAD HAMBURGUESA (Corte en 900px) */
+@media (max-width: 900px) {
+  .hamburger {
+    display: flex; /* Aparece el icono */
+  }
+
+  .nav-links {
+    display: none; /* Escondemos los links */
+    flex-direction: column;
+    position: absolute;
+    top: 72px; /* Justo debajo de la navbar */
+    left: 0;
+    width: 100%;
+    background-color: #1a1a1a;
+    padding: 2rem 0;
+    text-align: center;
+    z-index: 100;
+  }
+
+  .nav-links li {
+    padding: 1rem 0;
+  }
+
+  /* El truco: si el checkbox está checkeado (~), mostramos la lista */
+  .menu-toggle:checked ~ .nav-links {
+    display: flex;
+  }
+}
